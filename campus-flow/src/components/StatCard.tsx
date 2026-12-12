@@ -5,14 +5,20 @@ interface StatCardProps {
   value: number;
   icon: ReactNode;
   color: string;
+  suffix?: string; // Optional suffix for the value
 }
-const StatCard = ({ title, value, icon, color }: StatCardProps) => {
-    
+const StatCard = ({
+  title,
+  value,
+  icon,
+  color,
+  suffix = "",
+}: StatCardProps) => {    
   return (
-    <div style={{ backgroundColor: color }}>
+    <div  className="stat-card" style={{ backgroundColor: color }}>
       <div>{icon}</div>
       <h3>{title}</h3>
-      <p>{value}</p>
+      <p>{value}{suffix}</p>
     </div>
   )
 }
