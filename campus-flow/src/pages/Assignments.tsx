@@ -1,12 +1,24 @@
-import { useState } from "react";
+import { useState,useEffect  } from "react";
 import type { FormEvent } from "react";
 import type { Assignment } from "../types";
 import { upcomingAssignments } from "../data/mockData";
 import "./Assignments.css";
 
+// useState ke neeche, component ke andar
+
 const Assignments = () => {
-  const [assignments, setAssignments] =
-    useState<Assignment[]>(upcomingAssignments);
+  const [assignments, setAssignments] = useState<Assignment[]>(() => {
+  // 1. localStorage se data lo
+  const saved = localStorage.getItem("assignments");
+
+  // 2. Data hai toh parse karo, 3. warna default data
+  return saved ? JSON.parse(saved) : upcomingAssignments;
+});
+
+
+useEffect(() => {
+  localStorage.setItem("assignments", JSON.stringify(assignments));
+}, [assignments]);
 
   const [title, setTitle] = useState("");
   const [subject, setSubject] = useState("");
