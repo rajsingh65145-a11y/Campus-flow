@@ -7,14 +7,21 @@ import "./Assignments.css";
 // useState ke neeche, component ke andar
 
 const Assignments = () => {
-  const [assignments, setAssignments] = useState<Assignment[]>(() => {
-  // 1. localStorage se data lo
-  const saved = localStorage.getItem("assignments");
+  
+const [assignments, setAssignments] = useState<Assignment[]>(() => {
+  try {
+    // LocalStorage se saved data read karo
+    const saved = localStorage.getItem("assignments");
 
-  // 2. Data hai toh parse karo, 3. warna default data
-  return saved ? JSON.parse(saved) : upcomingAssignments;
+    // Data available hai toh parse karo, otherwise default data
+    return saved ? JSON.parse(saved) : upcomingAssignments;
+  } catch (error) {
+    // Invalid JSON hone par default data return karo
+    console.error("Error loading assignments:", error);
+
+    return upcomingAssignments;
+  }
 });
-
 
 useEffect(() => {
   localStorage.setItem("assignments", JSON.stringify(assignments));

@@ -6,6 +6,7 @@ import Dashboard from "./pages/Dashboard";
 import Assignments from "./pages/Assignments";
 import Timetable from "./pages/Timetable";
 import Attendance from "./pages/Attendance";
+import { AppProvider } from "./context/AppContext";
 import Notes from "./pages/Notes";
 import Calendar from "./pages/Calendar";
 
@@ -16,7 +17,8 @@ import "./App.css";
 const App = () => {
   return (
     <>
-    <div className="app-layout">
+    <AppProvider>
+      <div className="app-layout">
       <Sidebar/>
 
       <div className="main-content">
@@ -34,6 +36,7 @@ const App = () => {
         </main>
       </div>
     </div>
+    </AppProvider>
     </>
   );
 };
